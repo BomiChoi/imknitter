@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 아임니터 (imknitter)
 
-## Getting Started
+보유중인 뜨개용품 목록을 관리하고, 프로젝트 진행상황을 기록하는 웹 어플리케이션입니다.
 
-First, run the development server:
+## 기능
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **로그인** : 이메일, 구글, 카카오 소셜 로그인
+- **바늘 관리** : 종류, 호수별 정리 / 메모, 사진, 가격, 구매처 링크
+- **실 관리** : 굵기, 색상, 소재, 용도별 정리
+- **부자재 관리** : 종류별 정리
+- **도안 관리** : 즐겨찾기, 위시리스트
+- **프로젝트 관리** : 진행상태 (계획중/진행중/완성/보류), 메모, 사진
+- **사이트 바로가기** : 자주 방문하는 뜨개 사이트 모음
+
+## 기술 스택
+
+- **Frontend**: Next.js 16, React 19, Tailwind CSS 4
+- **Backend**: Supabase (Auth + PostgreSQL)
+- **배포**: Vercel
+
+## 시작하기
+
+### 1. 환경변수 설정
+
+`.env.local` 파일에 Supabase 프로젝트 정보를 입력하세요:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=your-supabase-project-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Supabase DB 스키마 적용
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`supabase/schema.sql` 파일을 Supabase SQL Editor에서 실행하세요.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Supabase Auth 설정
 
-## Learn More
+- 이메일 인증 활성화
+- Google OAuth 설정
+- Kakao OAuth 설정
+- Redirect URL: `http://localhost:3000/auth/callback` (개발) / `https://your-domain.com/auth/callback` (운영)
 
-To learn more about Next.js, take a look at the following resources:
+### 4. 개발 서버 실행
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 프로젝트 구조
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/
+  (auth)/login, signup    # 로그인/회원가입 페이지
+  (main)/                 # 인증 필요 페이지
+    dashboard/            # 대시보드
+    supplies/needles/     # 바늘 관리
+    supplies/yarn/        # 실 관리
+    supplies/accessories/ # 부자재 관리
+    patterns/             # 도안 관리
+    projects/             # 프로젝트 관리
+    links/                # 사이트 바로가기
+  auth/callback/          # OAuth 콜백
+lib/
+  supabase/               # Supabase 클라이언트
+  types/                  # TypeScript 타입 정의
+components/
+  nav/                    # 네비게이션 컴포넌트
+supabase/
+  schema.sql              # DB 스키마
+```
